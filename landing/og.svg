@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Twin — OpenGraph / Twitter Card image.
+  1200×630 — the optimal size for FB, LinkedIn, Twitter (X), Slack previews.
+  Render to PNG and save as `og.png` next to `index.html` (referenced from
+  the og:image meta tag).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C0E16"/>
+      <stop offset="55%" stop-color="#1a1235"/>
+      <stop offset="100%" stop-color="#3a0f3a"/>
+    </linearGradient>
+    <radialGradient id="aurora1" cx="20%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora2" cx="80%" cy="70%" r="55%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wordmark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#f9a8d4"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#aurora1)"/>
+  <rect width="1200" height="630" fill="url(#aurora2)"/>
+
+  <!-- Big T logo -->
+  <g transform="translate(80, 90)">
+    <rect x="0" y="0" width="88" height="88" rx="22" fill="url(#ring)"/>
+    <text x="44" y="68" font-family="Inter, sans-serif" font-size="60" font-weight="900" fill="white" text-anchor="middle">T</text>
+  </g>
+  <text x="180" y="153" font-family="Inter, sans-serif" font-size="44" font-weight="900" letter-spacing="-1" fill="white">Twin</text>
+
+  <!-- NOW IN BETA pill -->
+  <g transform="translate(80, 230)">
+    <rect x="0" y="0" width="210" height="42" rx="21" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)"/>
+    <circle cx="22" cy="21" r="5" fill="#34d399"/>
+    <text x="38" y="28" font-family="Inter, sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#d4d4d8">
+      NOW IN BETA · ANDROID
+    </text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="360" font-family="Inter, sans-serif" font-size="74" font-weight="900" letter-spacing="-2" fill="white">
+    Make videos of you.
+  </text>
+  <text x="80" y="440" font-family="Inter, sans-serif" font-size="74" font-weight="900" letter-spacing="-2" fill="white">
+    Saying anything.
+  </text>
+  <text x="80" y="520" font-family="Inter, sans-serif" font-size="74" font-weight="900" letter-spacing="-2" fill="url(#wordmark)">
+    In any language.
+  </text>
+
+  <!-- Sub-tagline -->
+  <text x="80" y="580" font-family="Inter, sans-serif" font-size="22" font-weight="500" fill="#a1a1aa">
+    One selfie + 30 sec of voice. Unlimited videos.
+  </text>
+</svg>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Twin — Your AI clone for shorts</title>
+
+  <meta name="description" content="One selfie + 30s of voice = unlimited videos of you, in any language. Burned-in subtitles, music, multi-takes. One-tap share to TikTok, Reels, anywhere." />
+  <meta name="theme-color" content="#D9D4E6" />
+
+  <meta property="og:title" content="Twin — Your AI clone for shorts" />
+  <meta property="og:description" content="One selfie + 30s of voice. Unlimited videos of you, in any language. The viral content engine for creators." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/icon_512.png" />
+  <link rel="apple-touch-icon" href="assets/icon_512.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #D9D4E6;
+      --bg-soft: #E7DEFA;
+      --bg-deep: #AEA1E6;
+      --card: #ffffff;
+      --violet: #6F34D5;
+      --pink: #D43F8A;
+      --mint: #ACD8C2;
+      --peach: #E69FC2;
+      --cream: #E6CF86;
+      --ink: #181723;
+      --ink-soft: #423D4C;
+      --ink-mute: #6F6879;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: var(--bg); color: var(--ink);
+    }
+    .font-serif { font-family: 'Instrument Serif', Georgia, serif; }
+    .text-grad {
+      background: linear-gradient(135deg, var(--violet) 0%, var(--pink) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .halo { position: absolute; border-radius: 9999px;
+            filter: blur(80px); opacity: 0.55; pointer-events: none; }
+    .halo-violet { background: var(--bg-deep); }
+    .halo-pink { background: var(--peach); }
+
+    @keyframes blob-bob {
+      0%,100% { transform: translateY(0) translateX(0) rotate(0deg); }
+      33%     { transform: translateY(-14px) translateX(8px) rotate(2deg); }
+      66%     { transform: translateY(6px) translateX(-10px) rotate(-1deg); }
+    }
+    @keyframes blob-breathe {
+      0%,100% { transform: scale(1); }
+      50%     { transform: scale(1.04); }
+    }
+    .blob-bob { animation: blob-bob 8s ease-in-out infinite; }
+    .blob-breathe { animation: blob-breathe 4s ease-in-out infinite; }
+
+    .phone-shadow {
+      filter: drop-shadow(0 30px 60px rgba(70, 21, 166, 0.25))
+              drop-shadow(0 10px 24px rgba(168, 32, 95, 0.15));
+    }
+    .card-shadow {
+      box-shadow: 0 6px 30px rgba(70, 21, 166, 0.10), 0 2px 8px rgba(24, 23, 35, 0.05);
+    }
+
+    .btn-dark {
+      background: var(--ink); color: white;
+      position: relative; overflow: hidden;
+    }
+    .btn-dark::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
+      transform: translateX(-100%); transition: transform 0.6s ease;
+    }
+    .btn-dark:hover::before { transform: translateX(100%); }
+
+    .reveal { opacity: 0; transform: translateY(20px);
+              transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+  </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+<nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#D9D4E6]/80 border-b border-white/40">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3 group">
+      <img src="assets/iridescent_3d.png" alt="" width="40" height="40"
+           class="rounded-2xl blob-breathe" style="filter: drop-shadow(0 4px 12px rgba(111, 52, 213, 0.3));" />
+      <span class="text-xl font-black tracking-tight">Twin</span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#423D4C]">
+      <a href="#how" class="hover:text-[#6F34D5] transition">How it works</a>
+      <a href="#features" class="hover:text-[#6F34D5] transition">Features</a>
+      <a href="#screens" class="hover:text-[#6F34D5] transition">App</a>
+      <a href="#faq" class="hover:text-[#6F34D5] transition">FAQ</a>
+    </div>
+    <a href="#download" class="btn-dark px-5 py-2.5 rounded-full text-sm font-bold">Get the app</a>
+  </div>
+</nav>
+
+<section class="relative pt-20 pb-32 overflow-hidden">
+  <div class="halo halo-violet" style="width: 480px; height: 480px; top: -100px; left: -120px;"></div>
+  <div class="halo halo-pink" style="width: 520px; height: 520px; top: 200px; right: -160px;"></div>
+
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative">
+    <div class="relative z-10">
+      <div class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-white/70 backdrop-blur-sm border border-white text-xs font-bold tracking-wider text-[#A8205F]">
+        <span class="w-2 h-2 rounded-full bg-[#D43F8A] animate-pulse"></span>
+        PUBLIC BETA · v1.0
+      </div>
+
+      <h1 class="text-5xl md:text-6xl font-black tracking-tighter leading-[1.05] mb-6">
+        Your <span class="font-serif italic font-normal text-grad">AI clone</span><br />
+        for daily shorts.
+      </h1>
+
+      <p class="text-lg md:text-xl text-[#423D4C] mb-8 max-w-xl leading-relaxed">
+        One selfie, 30 seconds of voice. After that, <em class="font-serif">you</em>
+        on tap — speaking any text, in 30+ languages, with burned-in captions and
+        background music. Onboarding ends with your first clip already playing.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 mb-8">
+        <a href="#download" class="btn-dark px-7 py-3.5 rounded-2xl font-bold inline-flex items-center gap-2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 20.5V3.5l13 8.5-13 8.5z"/>
+          </svg>
+          Download Android APK
+        </a>
+        <a href="#how" class="px-7 py-3.5 rounded-2xl font-bold bg-white text-[#181723] border border-white card-shadow">
+          See how it works
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-sm text-[#6F6879]">
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#086539]"></span>No ads</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#086539]"></span>No analytics</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#086539]"></span>Voice stays yours</span>
+      </div>
+    </div>
+
+    <div class="relative flex items-center justify-center min-h-[420px]">
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-[420px] h-[420px] rounded-full"
+             style="background: radial-gradient(circle, rgba(174,161,230,0.6), transparent 70%); filter: blur(40px);"></div>
+      </div>
+      <img src="assets/iridescent_3d.png" alt="Twin iridescent blob"
+           class="relative z-10 w-[380px] md:w-[460px] blob-bob"
+           style="filter: drop-shadow(0 30px 60px rgba(111, 52, 213, 0.35));" />
+
+      <div class="absolute -top-2 -left-4 hidden md:block">
+        <div class="bg-white px-4 py-2 rounded-2xl card-shadow text-sm font-bold">EN</div>
+      </div>
+      <div class="absolute top-12 right-0 hidden md:block">
+        <div class="bg-white px-4 py-2 rounded-2xl card-shadow text-sm font-bold">RU</div>
+      </div>
+      <div class="absolute bottom-16 -left-6 hidden md:block">
+        <div class="bg-white px-4 py-2 rounded-2xl card-shadow text-sm font-bold">ES</div>
+      </div>
+      <div class="absolute bottom-4 right-4 hidden md:block">
+        <div class="bg-white px-4 py-2 rounded-2xl card-shadow text-sm font-bold">JA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="py-24 bg-white relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <p class="text-sm font-black tracking-widest text-[#A8205F] mb-3">HOW IT WORKS</p>
+      <h2 class="text-4xl md:text-5xl font-black tracking-tight">
+        <span class="font-serif italic font-normal">Selfie</span> →
+        <span class="font-serif italic font-normal">Voice</span> →
+        <span class="font-serif italic font-normal">Twin</span>
+      </h2>
+      <p class="mt-4 text-lg text-[#6F6879]">About 2 minutes. Truly.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-3xl p-8 bg-[#EADFFF] reveal">
+        <div class="w-12 h-12 rounded-full bg-[#6F34D5] text-white flex items-center justify-center text-2xl font-black mb-5">1</div>
+        <h3 class="text-2xl font-black mb-2">Take a selfie</h3>
+        <p class="text-[#423D4C] leading-relaxed">Front camera, neutral expression. That becomes your clone's face until you reset.</p>
+      </div>
+      <div class="rounded-3xl p-8 bg-[#FFD9EA] reveal">
+        <div class="w-12 h-12 rounded-full bg-[#D43F8A] text-white flex items-center justify-center text-2xl font-black mb-5">2</div>
+        <h3 class="text-2xl font-black mb-2">Read for 30 seconds</h3>
+        <p class="text-[#423D4C] leading-relaxed">Any text. ElevenLabs picks up timbre, prosody and accent. The clone actually sounds like you.</p>
+      </div>
+      <div class="rounded-3xl p-8 bg-[#C8F0D9] reveal">
+        <div class="w-12 h-12 rounded-full bg-[#086539] text-white flex items-center justify-center text-2xl font-black mb-5">3</div>
+        <h3 class="text-2xl font-black mb-2">Type. Tap render.</h3>
+        <p class="text-[#423D4C] leading-relaxed">About 90 seconds later: 9:16 clip with your face, your voice, burned-in captions, optional music. Share in one tap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="py-24 relative overflow-hidden">
+  <div class="halo halo-violet" style="width: 600px; height: 600px; top: 100px; left: -200px; opacity: 0.35;"></div>
+
+  <div class="max-w-6xl mx-auto px-6 relative">
+    <div class="text-center mb-16 reveal">
+      <p class="text-sm font-black tracking-widest text-[#A8205F] mb-3">FEATURES</p>
+      <h2 class="text-4xl md:text-5xl font-black tracking-tight max-w-3xl mx-auto leading-tight">
+        Built for shipping shorts <span class="font-serif italic font-normal">daily</span>.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="rounded-3xl p-7 bg-white card-shadow reveal">
+        <div class="w-11 h-11 rounded-2xl bg-[#EADFFF] flex items-center justify-center text-2xl mb-4">🎙</div>
+        <h3 class="text-lg font-black mb-1.5">Voice clone</h3>
+        <p class="text-sm text-[#6F6879] leading-relaxed">30 seconds of audio is enough for ElevenLabs to pick up the way <em>you</em> speak.</p>
+      </div>
+      <div class="rounded-3xl p-7 bg-white card-shadow reveal">
+        <div class="w-11 h-11 rounded-2xl bg-[#FFD9EA] flex items-center justify-center text-2xl mb-4">🌐</div>
+        <h3 class="text-lg font-black mb-1.5">30+ languages</h3>
+        <p class="text-sm text-[#6F6879] leading-relaxed">English, Spanish, Russian, Mandarin, Hindi, Japanese. Your voice in every language.</p>
+      </div>
+      <div class="rounded-3xl p-7 bg-white card-shadow reveal">
+        <div class="w-11 h-11 rounded-2xl bg-[#C8F0D9] flex items-center justify-center text-2xl mb-4">💬</div>
+        <h3 class="text-lg font-black mb-1.5">5 caption styles</h3>
+        <p class="text-sm text-[#6F6879] leading-relaxed">TikTok yellow, Mr.Beast orange, Reels box, white classic, minimal. Burned right in.</p>
+      </div>
+      <div class="rounded-3xl p-7 bg-white card-shadow reveal">
+        <div class="w-11 h-11 rounded-2xl bg-[#EADFFF] flex items-center justify-center text-2xl mb-4">🎧</div>
+        <h3 class="text-lg font-black mb-1.5">6 mood music tracks</h3>
+        <p class="text-sm text-[#6F6879] leading-relaxed">Lofi, hype, calm, epic, motivational, funny. Preview each before you commit.</p>
+      </div>
+      <div class="rounded-3xl p-7 bg-white card-shadow reveal">
+        <div class="w-11 h-11 rounded-2xl bg-[#FFD9EA] flex items-center justify-center text-2xl mb-4">🎬</div>
+        <h3 class="text-lg font-black mb-1.5">Multi-takes</h3>
+        <p class="text-sm text-[#6F6879] leading-relaxed">Three voice variations in parallel — keep the one that works, drop the others.</p>
+      </div>
+      <div class="rounded-3xl p-7 bg-white card-shadow reveal">
+        <div class="w-11 h-11 rounded-2xl bg-[#C8F0D9] flex items-center justify-center text-2xl mb-4">📅</div>
+        <h3 class="text-lg font-black mb-1.5">Daily prompts</h3>
+        <p class="text-sm text-[#6F6879] leading-relaxed">A new creative prompt every day so the script field is never empty.</p>
+      </div>
+      <div class="rounded-3xl p-7 bg-white card-shadow reveal">
+        <div class="w-11 h-11 rounded-2xl bg-[#EADFFF] flex items-center justify-center text-2xl mb-4">⭐</div>
+        <h3 class="text-lg font-black mb-1.5">Saved templates</h3>
+        <p class="text-sm text-[#6F6879] leading-relaxed">Star the hooks that work and keep them within reach on Home.</p>
+      </div>
+      <div class="rounded-3xl p-7 bg-white card-shadow reveal">
+        <div class="w-11 h-11 rounded-2xl bg-[#FFD9EA] flex items-center justify-center text-2xl mb-4">↗</div>
+        <h3 class="text-lg font-black mb-1.5">One-tap share</h3>
+        <p class="text-sm text-[#6F6879] leading-relaxed">Native Android share sheet. TikTok, Reels, WhatsApp, Telegram.</p>
+      </div>
+      <div class="rounded-3xl p-7 bg-white card-shadow reveal">
+        <div class="w-11 h-11 rounded-2xl bg-[#C8F0D9] flex items-center justify-center text-2xl mb-4">🔒</div>
+        <h3 class="text-lg font-black mb-1.5">Privacy</h3>
+        <p class="text-sm text-[#6F6879] leading-relaxed">No ads, no analytics SDKs, no model training on your face or voice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="py-24 bg-white relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <p class="text-sm font-black tracking-widest text-[#A8205F] mb-3">INSIDE THE APP</p>
+      <h2 class="text-4xl md:text-5xl font-black tracking-tight max-w-3xl mx-auto leading-tight">
+        Designer-grade <span class="font-serif italic font-normal">on every</span> screen.
+      </h2>
+    </div>
+
+    <div class="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scroll-px-6 -mx-6 px-6">
+      <div class="flex-shrink-0 snap-center reveal">
+        <img src="assets/png/01_home.png" alt="Twin Home screen" class="w-[280px] rounded-[44px] phone-shadow" />
+        <p class="mt-4 text-center font-bold text-[#423D4C]">Home — daily prompt + saved templates</p>
+      </div>
+      <div class="flex-shrink-0 snap-center reveal">
+        <img src="assets/png/02_create.png" alt="Create flow" class="w-[280px] rounded-[44px] phone-shadow" />
+        <p class="mt-4 text-center font-bold text-[#423D4C]">Create — music + caption picker</p>
+      </div>
+      <div class="flex-shrink-0 snap-center reveal">
+        <img src="assets/png/03_twin.png" alt="Your Twin" class="w-[280px] rounded-[44px] phone-shadow" />
+        <p class="mt-4 text-center font-bold text-[#423D4C]">Your Twin — result with captions</p>
+      </div>
+      <div class="flex-shrink-0 snap-center reveal">
+        <img src="assets/png/04_library.png" alt="Library" class="w-[280px] rounded-[44px] phone-shadow" />
+        <p class="mt-4 text-center font-bold text-[#423D4C]">Library — your shorts at a glance</p>
+      </div>
+      <div class="flex-shrink-0 snap-center reveal">
+        <img src="assets/png/05_magic.png" alt="Magic First Run" class="w-[280px] rounded-[44px] phone-shadow" />
+        <p class="mt-4 text-center font-bold text-[#423D4C]">Magic First Run — your first clip</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="py-24 relative overflow-hidden">
+  <div class="halo halo-violet" style="width: 700px; height: 700px; top: 0; left: 50%; transform: translateX(-50%); opacity: 0.55;"></div>
+
+  <div class="max-w-3xl mx-auto px-6 text-center relative">
+    <img src="assets/iridescent_3d.png" alt="" class="w-32 mx-auto mb-8 blob-bob"
+         style="filter: drop-shadow(0 20px 40px rgba(111, 52, 213, 0.4));" />
+    <h2 class="text-5xl md:text-6xl font-black tracking-tighter leading-[1.05] mb-6 reveal">
+      Make your <span class="font-serif italic font-normal text-grad">first clip</span><br />
+      in about two minutes.
+    </h2>
+    <p class="text-xl text-[#423D4C] mb-10 max-w-xl mx-auto reveal">
+      Public beta. Android 8.0+. Free to install.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4 reveal">
+      <a href="REPLACE_WITH_APK_URL" class="btn-dark px-8 py-4 rounded-2xl font-bold text-lg inline-flex items-center gap-3">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 20.5V3.5l13 8.5-13 8.5z"/>
+        </svg>
+        Download APK
+      </a>
+      <a href="REPLACE_WITH_PLAY_URL" class="px-8 py-4 rounded-2xl font-bold text-lg bg-white text-[#181723] card-shadow inline-flex items-center gap-2">
+        Get on Google Play
+      </a>
+    </div>
+
+    <p class="mt-6 text-sm text-[#6F6879]">Or join the waitlist via <a href="mailto:hello@twinapp.dev" class="underline font-bold">hello@twinapp.dev</a></p>
+  </div>
+</section>
+
+<section id="faq" class="py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <p class="text-sm font-black tracking-widest text-[#A8205F] mb-3">FAQ</p>
+      <h2 class="text-4xl md:text-5xl font-black tracking-tight">Common questions.</h2>
+    </div>
+
+    <div class="space-y-4">
+      <details class="group bg-[#F5F1FF] rounded-2xl p-6 cursor-pointer reveal" open>
+        <summary class="font-black text-lg flex items-center justify-between list-none">
+          Where does my selfie and voice go?
+          <span class="text-[#6F34D5] text-2xl transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-4 text-[#423D4C] leading-relaxed">
+          They stay on your phone until you tap <strong>Generate</strong>. At that moment
+          they're forwarded to HeyGen (face animation), ElevenLabs (voice), and OpenAI
+          Whisper (captions, only if on). No data is logged, sold, or used to train any model.
+          See the <a href="privacy.html" class="text-[#6F34D5] font-bold underline">privacy policy</a>.
+        </p>
+      </details>
+
+      <details class="group bg-[#F5F1FF] rounded-2xl p-6 cursor-pointer reveal">
+        <summary class="font-black text-lg flex items-center justify-between list-none">
+          How much does it cost?
+          <span class="text-[#6F34D5] text-2xl transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-4 text-[#423D4C] leading-relaxed">
+          Free tier includes daily credits to render real clips. Pro tier (coming soon)
+          removes the small "Twin" watermark, adds more credits per month, and unlocks
+          multi-take batches. Beta users get extra credits to start.
+        </p>
+      </details>
+
+      <details class="group bg-[#F5F1FF] rounded-2xl p-6 cursor-pointer reveal">
+        <summary class="font-black text-lg flex items-center justify-between list-none">
+          Can I use my AI clone commercially?
+          <span class="text-[#6F34D5] text-2xl transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-4 text-[#423D4C] leading-relaxed">
+          Yes — you own everything you create with your own face and voice. Just don't
+          impersonate other people without their explicit consent (see
+          <a href="terms.html" class="text-[#6F34D5] font-bold underline">terms</a>).
+        </p>
+      </details>
+
+      <details class="group bg-[#F5F1FF] rounded-2xl p-6 cursor-pointer reveal">
+        <summary class="font-black text-lg flex items-center justify-between list-none">
+          What about iOS?
+          <span class="text-[#6F34D5] text-2xl transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-4 text-[#423D4C] leading-relaxed">
+          Android-first for the v1 beta. iOS is on the roadmap once the Android beta
+          stabilizes.
+        </p>
+      </details>
+
+      <details class="group bg-[#F5F1FF] rounded-2xl p-6 cursor-pointer reveal">
+        <summary class="font-black text-lg flex items-center justify-between list-none">
+          Can I self-host the backend?
+          <span class="text-[#6F34D5] text-2xl transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-4 text-[#423D4C] leading-relaxed">
+          Yes — the <code class="bg-white px-1.5 py-0.5 rounded text-sm">content-engine</code>
+          Python service is open source. Run it on your own machine, point the app at
+          your URL in Settings, and you pay HeyGen / ElevenLabs / OpenAI directly at
+          their price.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="py-12 border-t border-white/60">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <img src="assets/iridescent_3d.png" alt="" width="32" height="32" class="rounded-xl" />
+      <span class="font-black">Twin</span>
+      <span class="text-sm text-[#6F6879]">· public beta · v1.0</span>
+    </div>
+    <div class="flex items-center gap-6 text-sm font-semibold text-[#423D4C]">
+      <a href="privacy.html" class="hover:text-[#6F34D5]">Privacy</a>
+      <a href="terms.html" class="hover:text-[#6F34D5]">Terms</a>
+      <a href="mailto:hello@twinapp.dev" class="hover:text-[#6F34D5]">Contact</a>
+    </div>
+  </div>
+  <p class="text-center text-xs text-[#6F6879] mt-6">© 2026 Twin · No ads, no analytics, no SDKs.</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

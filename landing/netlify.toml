@@ -1,0 +1,35 @@
+# Netlify configuration for the Twin landing site.
+# Drop the `landing/` folder onto netlify.com or run `netlify deploy --prod`
+# from this directory.
+
+[build]
+  publish = "."
+  # No build step — pure static site.
+
+# ----- Pretty URLs (so /privacy and /terms work without .html) -----
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+# ----- Security + performance headers -----
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # CSP allows Tailwind CDN, Google Fonts, our own assets.
+    # If you add analytics or third-party widgets later, extend this header.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self';"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

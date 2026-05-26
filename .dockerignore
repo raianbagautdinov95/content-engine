@@ -1,0 +1,46 @@
+# Don't ship dev junk into the production image — keeps the build context
+# small (faster uploads to Railway) and prevents leaking local secrets.
+
+# ---- secrets (NEVER ship .env to a registry) ----
+.env
+.env.*
+!.env.example
+
+# ---- generated media (regenerated at runtime; we don't want 55 MB in the image) ----
+outputs/
+!outputs/.gitkeep
+
+# ---- python caches ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pytest-cache-files-*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- venv (uses host's python) ----
+venv/
+.venv/
+env/
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---- git ----
+.git/
+.gitignore
+.github/
+
+# ---- non-runtime files ----
+tests/
+landing/
+store/
+*.md
+LICENSE
+docker-compose.yml

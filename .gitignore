@@ -1,0 +1,28 @@
+# ---- secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- generated media ----
+outputs/*
+!outputs/.gitkeep
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pytest-cache-files-*/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# ---- venvs ----
+venv/
+.venv/
+env/
+
+# ---- IDE ----
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twin — Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #efe9ff;
+      --bg-card: #ffffff;
+      --ink: #0c0c14;
+      --ink-soft: #4a4a5f;
+      --ink-mute: #8a8a9a;
+      --violet: #b4a5ff;
+      --pink: #ffb1d8;
+      --mint: #b0f0d4;
+      --gold: #ffd86b;
+      --shadow: 0 30px 60px -20px rgba(124, 58, 237, 0.18),
+                0 12px 28px -10px rgba(0, 0, 0, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background:
+        radial-gradient(circle at 20% 0%, #f6efff 0%, transparent 50%),
+        radial-gradient(circle at 80% 100%, #ffeff7 0%, transparent 55%),
+        #f1ecff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ---------- Top author bar ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 28px 36px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .avatar {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      display: grid; place-items: center;
+      color: white; font-weight: 900; font-size: 18px;
+      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35);
+    }
+    .author { display: flex; flex-direction: column; line-height: 1.2; }
+    .author b { font-weight: 800; font-size: 14px; }
+    .author span { font-size: 11px; color: var(--ink-mute); font-weight: 500; }
+    .top-spacer { flex: 1; }
+    .top-pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #1a1424;
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 12px 24px rgba(26, 20, 36, 0.25);
+    }
+
+    /* ---------- Hero row of cards ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding: 4px 36px 36px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 28px;
+      padding: 38px 32px 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h2 {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1.2px;
+    }
+    .card h2 em {
+      font-style: italic;
+      font-weight: 700;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ---------- Blob (CSS-only iridescent 3D look) ---------- */
+    .blob-wrap {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      margin: 22px 0 0;
+      min-height: 280px;
+      position: relative;
+    }
+    .blob {
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, #fff 0%, rgba(255,255,255,0) 35%),
+        conic-gradient(from 0deg,
+          #c2b3ff 0%,
+          #ffb1d8 18%,
+          #c0f0d8 38%,
+          #ffe695 55%,
+          #b8a4ff 72%,
+          #ffb1d8 88%,
+          #c2b3ff 100%);
+      filter: blur(0.4px);
+      box-shadow:
+        inset -30px -40px 60px rgba(120, 80, 200, 0.25),
+        inset 20px 30px 50px rgba(255, 255, 255, 0.6),
+        0 30px 60px -10px rgba(120, 80, 200, 0.35);
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+    .blob::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 90deg,
+          rgba(255,255,255,0) 0deg,
+          rgba(255,255,255,0.45) 60deg,
+          rgba(255,255,255,0) 120deg,
+          rgba(255,255,255,0) 240deg,
+          rgba(255,255,255,0.4) 300deg,
+          rgba(255,255,255,0) 360deg);
+      filter: blur(8px);
+      z-index: -1;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-12px) rotate(8deg); }
+    }
+
+    /* ---------- Phone mockup ---------- */
+    .phone {
+      width: 220px;
+      aspect-ratio: 9/19;
+      border-radius: 36px;
+      background: linear-gradient(180deg, #1a1424 0%, #0a0712 100%);
+      padding: 6px;
+      position: relative;
+      box-shadow:
+        0 30px 60px rgba(50, 30, 120, 0.35),
+        inset 0 0 0 2px rgba(255,255,255,0.05);
+    }
+    .phone::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px; height: 18px;
+      border-radius: 12px;
+      background: #000;
+      z-index: 2;
+    }
+    .phone-screen {
+      width: 100%; height: 100%;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 35%, #2a1d4f 0%, #120a25 60%, #0a0512 100%);
+      padding: 38px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .phone-greeting {
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: -0.3px;
+      margin-top: 4px;
+    }
+    .phone-greeting em {
+      font-style: italic;
+      background: linear-gradient(135deg, #c4b5fd, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .mini-blob {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, #fff 0%, rgba(255,255,255,0) 30%),
+        conic-gradient(from 30deg,
+          #c2b3ff, #ffb1d8, #c0f0d8, #ffe695, #c2b3ff);
+      box-shadow: inset -10px -15px 25px rgba(80, 50, 180, 0.4),
+                  inset 8px 10px 20px rgba(255,255,255,0.6);
+    }
+    .phone-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .phone-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: center;
+    }
+    .phone-pill .ico { font-size: 14px; }
+    .phone-input {
+      width: 100%;
+      margin-top: auto;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 8px 10px;
+      color: rgba(255,255,255,0.5);
+      font-size: 9px;
+      font-weight: 500;
+    }
+
+    /* ---------- Stats card ---------- */
+    .stats {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 24px -8px rgba(120, 80, 200, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .stats-value {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .stats-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-mute);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .stars { color: #ffb800; font-size: 11px; letter-spacing: 2px; margin-top: 2px; }
+
+    /* ---------- Feature pills row ---------- */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #f4eeff;
+      color: #5a2bd8;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #e2d5ff;
+    }
+    .pill.alt { background: #ffeef6; color: #c4327d; border-color: #ffd6e7; }
+    .pill.mint { background: #e5f8ee; color: #117a4a; border-color: #c8eed8; }
+
+    /* ---------- Card sub copy ---------- */
+    .sub {
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.55;
+      text-align: center;
+      margin-top: 22px;
+      padding: 0 6px 8px;
+    }
+
+    /* ---------- Bottom greeting strip ---------- */
+    .footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 36px 56px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .greet {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: #1a1424;
+    }
+    .greet em {
+      font-style: italic;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .greet-flag {
+      font-size: 48px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+    }
+    .lang-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .lang {
+      padding: 8px 14px;
+      background: #fff;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      box-shadow: 0 8px 16px -6px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <div class="topbar">
+    <div class="avatar">T</div>
+    <div class="author">
+      <b>Twin · AI Creator Machine</b>
+      <span>Ready to ship · Behance showcase</span>
+    </div>
+    <div class="top-spacer"></div>
+    <div class="top-pill">Download for Android</div>
+  </div>
+
+  <!-- ===== 3-card hero ===== -->
+  <div class="hero">
+
+    <!-- Card 1 — Your AI Twin -->
+    <div class="card">
+      <h2>Your AI <em>Twin</em><br />Speaks Any Language</h2>
+      <div class="blob-wrap">
+        <div class="blob"></div>
+      </div>
+      <div class="stats">
+        <div style="display:flex;flex-direction:column;flex:1;">
+          <div class="stats-value">9.6m+</div>
+          <div class="stats-label">Users Worldwide</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="pills">
+        <div class="pill">Voice Clone</div>
+        <div class="pill alt">Photo Avatar</div>
+        <div class="pill mint">Auto-subtitles</div>
+      </div>
+      <div class="sub">
+        One selfie + 30 seconds of your voice = unlimited videos of you,
+        in any language. Powered by an AI twin that actually sounds like you.
+      </div>
+    </div>
+
+    <!-- Card 2 — phone mockup -->
+    <div class="card">
+      <h2>Create <em>Viral</em><br />Every Day</h2>
+      <div class="blob-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="mini-blob"></div>
+            <div class="phone-greeting">Hi <em>Raian</em>,</div>
+            <div class="phone-pills">
+              <div class="phone-pill"><span class="ico">🎤</span><span>Voice<br/>Twin</span></div>
+              <div class="phone-pill"><span class="ico">🎬</span><span>Viral<br/>Short</span></div>
+              <div class="phone-pill"><span class="ico">✍️</span><span>AI<br/>Script</span></div>
+              <div class="phone-pill"><span class="ico">🌍</span><span>Translate<br/>1 tap</span></div>
+            </div>
+            <div class="phone-input">Type your idea…</div>
+          </div>
+        </div>
+      </div>
+      <div class="sub">
+        Pick a style. Type your idea. Tap generate. A ready-to-post
+        9:16 video with burned-in subtitles in 60 seconds.
+      </div>
+    </div>
+
+    <!-- Card 3 — Everything you need -->
+    <div class="card">
+      <h2>Everything You<br />Need In <em>One App</em></h2>
+      <div class="blob-wrap" style="flex-direction: column; gap: 12px;">
+        <!-- Mock subtitle/caption preview -->
+        <div style="background:#1a1424;border-radius:14px;padding:14px 16px;width:100%;max-width:280px;color:white;box-shadow:0 18px 36px rgba(120,80,200,0.25);">
+          <div style="font-size:10px;font-weight:800;color:#c4b5fd;letter-spacing:1.5px;">🎵 TIKTOK CAPTION</div>
+          <div style="margin-top:6px;font-size:12px;line-height:1.45;font-weight:500;">
+            Three things nobody told me about going viral. Save this. #fyp #ai #aitwin
+          </div>
+        </div>
+        <div style="background:#1a1424;border-radius:14px;padding:14px 16px;width:100%;max-width:280px;color:white;box-shadow:0 18px 36px rgba(120,80,200,0.25);">
+          <div style="font-size:10px;font-weight:800;color:#f9a8d4;letter-spacing:1.5px;">📸 REELS CAPTION</div>
+          <div style="margin-top:6px;font-size:12px;line-height:1.45;font-weight:500;">
+            POV: you finally find the one rule that changes everything 💫
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,#fff,#fff5fb);border-radius:14px;padding:14px 16px;width:100%;max-width:280px;border:1px solid #ffd6e7;">
+          <div style="font-size:10px;font-weight:800;color:#5a2bd8;letter-spacing:1.5px;">✨ 5 TAKES READY</div>
+          <div style="margin-top:6px;font-size:12px;line-height:1.45;font-weight:500;color:#4a4a5f;">
+            Excited · Calm · Serious · Playful · Default
+          </div>
+        </div>
+      </div>
+      <div class="sub">
+        Script writer · Voice clone · Subtitles · Captions · Translation ·
+        Native share — wrapped in one premium creator flow.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== Bottom multilingual greeting ===== -->
+  <div class="footer">
+    <div class="greet">
+      Всем <em>привет!</em>
+    </div>
+    <div class="greet-flag">👋</div>
+    <div class="lang-row">
+      <div class="lang">🇬🇧 Hello!</div>
+      <div class="lang">🇪🇸 ¡Hola!</div>
+      <div class="lang">🇫🇷 Bonjour!</div>
+      <div class="lang">🇯🇵 こんにちは!</div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+# Files Railway should NOT upload as build context.
+# Same idea as .dockerignore but specifically for `railway up`.
+# Critical: this file overrides .gitignore for railway, so list
+# everything that's heavy or irrelevant for the production build.
+
+# ---- heavy local-only stuff ----
+.venv/
+venv/
+env/
+outputs/
+.pytest_cache/
+pytest-cache-files-*/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# ---- secrets (Railway env vars handle these via dashboard) ----
+.env
+.env.*
+!.env.example
+
+# ---- dev / docs ----
+tests/
+landing/
+store/
+.github/
+*.md
+!README.md
+docker-compose.yml
+DEPLOY.md
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.history
+
+# ---- git ----
+.git/
+.gitignore

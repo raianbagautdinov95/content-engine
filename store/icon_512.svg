@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Twin — 512×512 Play Store icon.
+  Render this SVG to PNG at 512×512 (Play Store rejects non-PNG).
+  No alpha — flat background, no transparency anywhere.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="55%" stop-color="#6020E8"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldRing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE691"/>
+      <stop offset="50%" stop-color="#F0C85A"/>
+      <stop offset="100%" stop-color="#AA7D1E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Square background (Play Store applies its own rounded mask) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Soft highlight in top-left -->
+  <rect width="512" height="512" fill="url(#glow)"/>
+
+  <!-- Gold ring (Brand seal — echoes the desktop app's identity) -->
+  <circle cx="256" cy="256" r="170" fill="none" stroke="url(#goldRing)" stroke-width="14"/>
+  <circle cx="256" cy="256" r="152" fill="none" stroke="#AA7D1E" stroke-width="2" opacity="0.6"/>
+
+  <!-- 4 cardinal dots on the ring -->
+  <circle cx="256" cy="72" r="6" fill="#DAAA32"/>
+  <circle cx="440" cy="256" r="6" fill="#DAAA32"/>
+  <circle cx="256" cy="440" r="6" fill="#DAAA32"/>
+  <circle cx="72" cy="256" r="6" fill="#DAAA32"/>
+
+  <!-- Big "T" wordmark -->
+  <text x="256" y="335" font-family="Inter, system-ui, sans-serif" font-size="240" font-weight="900" letter-spacing="-8" fill="#FFE691" text-anchor="middle">T</text>
+</svg>

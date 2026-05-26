@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Twin — Play Store feature graphic.
+  Exact Play Store spec: 1024×500 PNG (no alpha, no rounded corners).
+  Render this SVG to PNG at 1024×500: Inkscape, ImageMagick, or
+  https://svgconverter.com — keep dimensions 1024×500 exactly.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C0E16"/>
+      <stop offset="55%" stop-color="#1a1235"/>
+      <stop offset="100%" stop-color="#3a0f3a"/>
+    </linearGradient>
+    <radialGradient id="aurora1" cx="20%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora2" cx="80%" cy="70%" r="55%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wordmark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#f9a8d4"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <radialGradient id="face" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#3b3f55"/>
+      <stop offset="100%" stop-color="#0c0e16"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="500" fill="url(#bg)"/>
+  <rect width="1024" height="500" fill="url(#aurora1)"/>
+  <rect width="1024" height="500" fill="url(#aurora2)"/>
+
+  <!-- ============ LEFT: WORDMARK + TAGLINE ============ -->
+
+  <!-- "NOW IN BETA" pill -->
+  <g transform="translate(60, 100)">
+    <rect x="0" y="0" width="170" height="34" rx="17" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4" fill="#34d399"/>
+    <text x="32" y="23" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="#d4d4d8">
+      NOW IN BETA · ANDROID
+    </text>
+  </g>
+
+  <!-- Headline -->
+  <text x="60" y="220" font-family="Inter, system-ui, sans-serif" font-size="68" font-weight="900" letter-spacing="-2" fill="white">
+    Meet your
+  </text>
+  <text x="60" y="298" font-family="Inter, system-ui, sans-serif" font-size="92" font-weight="900" letter-spacing="-3" fill="url(#wordmark)">
+    AI twin.
+  </text>
+
+  <!-- Tagline -->
+  <text x="60" y="360" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="500" fill="#a1a1aa">
+    One selfie + 30 sec of voice =
+  </text>
+  <text x="60" y="392" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="500" fill="#a1a1aa">
+    unlimited videos of you in any language.
+  </text>
+
+  <!-- ============ RIGHT: PHONE MOCKUP ============ -->
+  <!-- Phone body -->
+  <g transform="translate(700, 50)">
+    <rect x="0" y="0" width="220" height="400" rx="36" fill="#0c0e16" stroke="#27272a" stroke-width="6"/>
+    <!-- Notch -->
+    <rect x="80" y="10" width="60" height="14" rx="7" fill="#000"/>
+
+    <!-- App header strip -->
+    <g transform="translate(14, 38)">
+      <rect x="0" y="0" width="22" height="22" rx="6" fill="url(#ring)"/>
+      <text x="11" y="16" font-family="Inter, sans-serif" font-size="13" font-weight="900" fill="white" text-anchor="middle">T</text>
+      <text x="30" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="white">Your Twin</text>
+      <rect x="148" y="4" width="44" height="14" rx="3" fill="rgba(52,211,153,0.2)"/>
+      <text x="170" y="14" font-family="Inter, sans-serif" font-size="7" font-weight="900" fill="#34d399" text-anchor="middle" letter-spacing="0.8">READY</text>
+    </g>
+
+    <!-- Video frame -->
+    <g transform="translate(14, 70)">
+      <rect x="0" y="0" width="192" height="240" rx="14" fill="url(#face)"/>
+      <!-- Silhouette -->
+      <ellipse cx="96" cy="100" rx="42" ry="50" fill="#1f2237"/>
+      <rect x="51" y="146" width="90" height="100" rx="40" fill="#1f2237"/>
+      <!-- Eyes -->
+      <circle cx="80" cy="92" r="3.5" fill="#7C3AED"/>
+      <circle cx="112" cy="92" r="3.5" fill="#EC4899"/>
+      <!-- Mouth -->
+      <rect x="86" y="118" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.5)"/>
+
+      <!-- Subtitles overlay (TikTok-style) -->
+      <g transform="translate(96, 210)">
+        <rect x="-58" y="-9" width="116" height="18" rx="3" fill="rgba(0,0,0,0.7)"/>
+        <text x="0" y="3" font-family="Inter, sans-serif" font-size="9" font-weight="900" fill="white" text-anchor="middle" letter-spacing="0.4">
+          "I'M RAIAN'S TWIN."
+        </text>
+      </g>
+
+      <!-- Playing indicator -->
+      <circle cx="180" cy="12" r="3.5" fill="#ef4444"/>
+    </g>
+
+    <!-- Generate button -->
+    <g transform="translate(14, 326)">
+      <rect x="0" y="0" width="192" height="36" rx="11" fill="url(#ring)"/>
+      <text x="96" y="22" font-family="Inter, sans-serif" font-size="11" font-weight="900" fill="white" text-anchor="middle">
+        ✨ Generate video of you
+      </text>
+    </g>
+  </g>
+
+  <!-- Floating language bubbles around phone -->
+  <g transform="translate(660, 130)">
+    <rect x="0" y="0" width="60" height="26" rx="13" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.15)" stroke-width="1" transform="rotate(-8 30 13)"/>
+    <text x="30" y="17" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#f9a8d4" text-anchor="middle" transform="rotate(-8 30 13)">🇪🇸 ES</text>
+  </g>
+  <g transform="translate(920, 200)">
+    <rect x="0" y="0" width="60" height="26" rx="13" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.15)" stroke-width="1" transform="rotate(6 30 13)"/>
+    <text x="30" y="17" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#c4b5fd" text-anchor="middle" transform="rotate(6 30 13)">🇫🇷 FR</text>
+  </g>
+  <g transform="translate(650, 380)">
+    <rect x="0" y="0" width="60" height="26" rx="13" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.15)" stroke-width="1" transform="rotate(4 30 13)"/>
+    <text x="30" y="17" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#a5b4fc" text-anchor="middle" transform="rotate(4 30 13)">🇷🇺 RU</text>
+  </g>
+</svg>
