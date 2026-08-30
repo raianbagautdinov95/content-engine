@@ -1,93 +1,107 @@
 # AI Content Engine
 
-A local-first FastAPI backend for automated social media content production.
+> Turn a topic into publishable social content through one local-first API pipeline.
 
-It generates captions, images, voiceovers, vertical videos, and talking-head avatars; schedules content; and publishes posts to Instagram. Integrations include OpenAI, ElevenLabs, HeyGen, fal.ai, and the Instagram Graph API. API keys and generated files remain on the user's machine.
+AI Content Engine is a FastAPI backend for creating, assembling, scheduling, and publishing social media content. It connects text, image, voice, video, avatar, and Instagram integrations behind a single API while keeping configuration and generated files on the user's machine.
 
-## Features
+This repository demonstrates the backend of a practical creator product: provider APIs are isolated behind services, long-running media jobs are tracked asynchronously, deterministic mocks keep local development possible without paid credentials, and a scheduler moves prepared posts into publishing workflows.
 
-- AI text and caption generation
-- Image generation
-- Text-to-speech and voice cloning
-- Speech transcription
-- Vertical video generation
-- Talking-head avatar generation
-- Automated content pipelines
-- Instagram publishing
-- Background job processing
-- Content scheduling
-- Swagger API documentation
-- Deterministic mocks for local development
-- Automated tests
-
-## Workflow
+## Product workflow
 
 ```text
-Topic
-  -> Text generation
-  -> Image or video generation
-  -> Voice or talking-head generation
-  -> Content assembly
-  -> Schedule
-  -> Instagram publishing
+Topic / brief
+     |
+     v
+Script and caption generation
+     |
+     +--> image / slides / code shot
+     +--> voiceover / cloned voice
+     +--> AI clip / stock footage / talking head
+     |
+     v
+Media assembly + subtitles + music + branding
+     |
+     v
+History / schedule / Instagram publishing
 ```
 
-## Quick Start
+## What is implemented
+
+| Capability | Implementation |
+| --- | --- |
+| Text and scripts | OpenAI-compatible LLM service with structured request models |
+| Visuals | Pillow-based images, AI image generation, slides, templates, and code shots |
+| Audio | Text-to-speech, ElevenLabs voice support, transcription, and music tracks |
+| Video | Vertical video assembly, subtitles, multi-scene composition, AI clips, and stock footage |
+| Avatars | HeyGen talking-head pipeline |
+| Automation | Background jobs, reusable post pipelines, history, and a scheduling loop |
+| Publishing | Instagram Graph API integration |
+| Local development | Deterministic provider mocks and generated artifacts stored under `outputs/` |
+| Delivery | Docker, Docker Compose, Railway configuration, and a static product landing page |
+
+## Product screenshots
+
+| Create | AI twin | Content library |
+| --- | --- | --- |
+| ![Create workflow](store/png/02_create.png) | ![AI twin workflow](store/png/03_twin.png) | ![Content library](store/png/04_library.png) |
+
+Additional screens and store assets live in [`store/`](store/).
+
+## Architecture
+
+```text
+FastAPI routes
+      |
+      v
+Pipeline orchestration  --->  background job registry
+      |
+      +--> text / image / voice / video provider services
+      +--> template, subtitle, music, branding, and assembly services
+      +--> history and schedule persistence
+      +--> Instagram publisher
+      |
+      v
+SQLite + local output files
+```
+
+The application is intentionally single-process and local-first. SQLite, in-memory job state, and local files are a good fit for the intended desktop client. A public multi-user deployment would require external job workers, shared persistence, object storage, authentication, rate limiting, and centralized observability.
+
+## Quick start
+
+Requirements: Python 3.11 and `ffmpeg` for media workflows.
 
 ```bash
-python3.11 -m venv .venv
-```
+python -m venv .venv
+source .venv/bin/activate          # macOS / Linux
+# .\.venv\Scripts\Activate.ps1   # Windows PowerShell
 
-Activate the environment on Windows:
-
-```powershell
-.\.venv\Scripts\activate
-```
-
-On macOS or Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies and create the environment file:
-
-```bash
 pip install -r requirements.txt
 cp .env.example .env
-```
-
-Start the API:
-
-```bash
 uvicorn app.main:app --reload
 ```
 
-Swagger UI is available at `http://127.0.0.1:8000/docs`.
+Open Swagger UI at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-The scheduler checks queued posts every 30 seconds through the `/schedule` workflow.
+Most provider credentials are optional. When a provider is not configured, supported services can fall back to deterministic mocks for UI and integration development.
 
-## Environment
-
-Most API keys are optional. Without a configured provider, the matching service can use deterministic mocks for UI and integration development.
+### Provider configuration
 
 | Variable | Purpose |
-|---|---|
+| --- | --- |
 | `LLM_API_KEY` | OpenAI text, image, TTS, and transcription |
-| `LLM_MODEL` | Text model configuration |
-| `ELEVENLABS_API_KEY` | Voice synthesis and cloning |
-| `ELEVENLABS_VOICE_ID_RU` / `_EN` | Voice identifiers |
-| `HEYGEN_API_KEY` | Talking-head avatar rendering |
-| `FAL_API_KEY` | Text-to-video generation |
-| `INSTAGRAM_ACCESS_TOKEN` | Instagram Graph API token |
-| `INSTAGRAM_USER_ID` | Instagram Business account ID |
+| `LLM_MODEL` | Text model selection |
+| `ELEVENLABS_API_KEY` | ElevenLabs speech and voice cloning |
+| `ELEVENLABS_VOICE_ID_RU`, `ELEVENLABS_VOICE_ID_EN` | Configured voice IDs |
+| `HEYGEN_API_KEY` | Talking-head rendering |
+| `FAL_API_KEY` | AI video generation |
+| `INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID` | Instagram Business publishing |
 | `OUTPUTS_DIR` | Generated artifact directory |
 
-Editing `.env` requires an API restart. The Flutter Settings screen can update cached settings through `PUT /settings`.
+See [`.env.example`](.env.example) for the complete configuration surface and [`DEPLOY.md`](DEPLOY.md) for deployment notes.
 
-## API Examples
+## API examples
 
-Generate text:
+Generate a caption:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/generate/text \
@@ -95,16 +109,7 @@ curl -X POST http://127.0.0.1:8000/generate/text \
   -d '{"kind":"caption","topic":"async python wins","language":"en"}'
 ```
 
-Generate an image:
-
-```bash
-curl -X POST http://127.0.0.1:8000/generate/image \
-  -H "Content-Type: application/json" \
-  -d '{"title":"Hello","subtitle":"world","format":"square","engine":"pillow"}' \
-  -o test.png
-```
-
-Run a full content pipeline:
+Start an automated post pipeline:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/pipeline/post \
@@ -112,48 +117,41 @@ curl -X POST http://127.0.0.1:8000/pipeline/post \
   -d '{"topic":"async python wins","with_ai_clip":true,"ai_clip_model":"wan"}'
 ```
 
+Long-running operations return a job identifier. Clients can poll `GET /jobs/{id}` for status and results. The scheduler checks queued posts through the `/schedule` workflow.
+
 ## Tests
 
 ```bash
 pytest tests/ -v
 ```
 
-## Project Structure
+The test suite covers health and validation paths plus text, image, video, talking-head, publishing, settings, and analytics services.
+
+## Repository map
 
 ```text
-content-engine/
-├── app/
-│   ├── main.py
-│   ├── config.py
-│   ├── models.py
-│   ├── pipeline.py
-│   ├── talking_head_pipeline.py
-│   ├── api/routes.py
-│   └── services/
-├── tests/
-├── outputs/
-├── .env.example
-└── requirements.txt
+app/
+├── api/routes.py             # HTTP surface
+├── models.py                 # request and response contracts
+├── pipeline.py               # media orchestration
+├── talking_head_pipeline.py
+└── services/                 # provider adapters and product services
+
+tests/                        # automated service and API tests
+landing/                      # product landing page
+store/                        # listing copy and screenshots
+outputs/                      # generated artifacts (gitignored)
 ```
 
-## Architecture Notes
+## Engineering highlights
 
-The application is single-process by design. Jobs, history, and schedules use SQLite plus in-memory state because the intended client is a local desktop application.
+- One orchestration layer across multiple external AI and publishing APIs
+- Provider-specific code isolated behind service modules
+- Async job polling for long-running media generation
+- Deterministic local mocks for faster, cheaper integration work
+- Explicit local-first boundaries and documented production evolution path
 
-Long-running operations run as asynchronous tasks. Clients poll `GET /jobs/{id}` for status and results.
+## License
 
-## Production Considerations
+[MIT](LICENSE)
 
-For a public multi-user deployment, the next architectural steps would include:
-
-- PostgreSQL
-- Redis
-- Celery or another distributed task queue
-- authentication and authorization
-- object storage
-- rate limiting
-- centralized logging and monitoring
-
-## Portfolio Purpose
-
-This project demonstrates FastAPI backend development, third-party AI API integration, background job orchestration, media-generation pipelines, scheduling, and backend integration with a Flutter desktop client.
